@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>九箱抉择 · Nine Case Challenge</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f3ee;
+        --surface: #fff;
+        --ink: #242820;
+        --muted: #687064;
+        --line: #dfe3d9;
+        --accent: #28634f;
+        --accent2: #d7eadb;
+        --gold: #f0c76b;
+        --shadow: 0 12px 36px #20382a12;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body.dark {
+        color-scheme: dark;
+        --bg: #111a17;
+        --surface: #1b2822;
+        --ink: #eff5ec;
+        --muted: #a9bbae;
+        --line: #35483b;
+        --accent: #9bdbb5;
+        --accent2: #294b37;
+        --gold: #d2ac5a;
+        --shadow: 0 12px 36px #0003;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select,
+      input {
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      button {
+        cursor: pointer;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 9px 16px;
+        font-weight: 700;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--accent);
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      input,
+      select {
+        background: var(--surface);
+        color: var(--ink);
+        padding: 8px 10px;
+        min-width: 0;
+        width: 100%;
+      }
+      .primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      body.dark .primary {
+        color: #13251b;
+      }
+      .shell {
+        max-width: 1120px;
+        margin: auto;
+        padding: 22px 20px 48px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .brand {
+        font-size: 1.15rem;
+        font-weight: 850;
+        letter-spacing: -0.03em;
+      }
+      .brand small {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .tools {
+        display: flex;
+        gap: 8px;
+      }
+      .tools button {
+        padding: 8px 12px;
+      }
+      .intro {
+        margin-bottom: 22px;
+      }
+      .intro h1 {
+        font-size: clamp(1.7rem, 5vw, 2.8rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        margin: 0 0 10px;
+      }
+      .intro p,
+      .subtle {
+        color: var(--muted);
+        margin: 0;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .panel h2 {
+        font-size: 1.1rem;
+        margin: 0 0 5px;
+      }
+      .setup {
+        max-width: 760px;
+        margin: auto;
+      }
+      .rows {
+        display: grid;
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .prize-row {
+        display: grid;
+        grid-template-columns: 86px 120px minmax(0, 1fr);
+        gap: 8px;
+        align-items: center;
+      }
+      .prize-label {
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .grand {
+        color: var(--accent);
+      }
+      .mode {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .mode select {
+        max-width: 220px;
+      }
+      .message {
+        color: #b43c32;
+        min-height: 1.5em;
+        margin: 8px 0;
+      }
+      .start {
+        width: 100%;
+      }
+      .game {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+        align-items: start;
+      }
+      .game-main {
+        min-width: 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .section-head h2 {
+        margin: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .card {
+        min-width: 0;
+        min-height: 110px;
+        background: var(--accent2);
+        border: 1px solid transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+      .card-number {
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+      .card small {
+        font-size: 0.75rem;
+      }
+      .card.open {
+        background: var(--bg);
+        border-color: var(--line);
+        opacity: 1;
+      }
+      .card.mine {
+        border: 2px solid var(--accent);
+        opacity: 1;
+      }
+      .card.open .card-number {
+        font-size: 1rem;
+      }
+      .offer {
+        margin-top: 16px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .offer h3 {
+        margin: 0 0 4px;
+        font-size: 1rem;
+      }
+      .offer p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .offer-value {
+        font-size: 1.7rem;
+        font-weight: 850;
+        color: var(--accent);
+        margin: 4px 0;
+      }
+      .offer-entry {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .offer-entry input {
+        flex: 1;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions button {
+        flex: 1;
+      }
+      .board-list {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0;
+        display: grid;
+        gap: 7px;
+      }
+      .board-list li {
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: var(--bg);
+        overflow-wrap: anywhere;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .board-list li.out {
+        color: var(--muted);
+        text-decoration: line-through;
+        opacity: 0.65;
+      }
+      .board-list .tag {
+        text-decoration: none;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+      .reset {
+        width: 100%;
+        margin-top: 16px;
+      }
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow);
+        max-width: min(440px, calc(100% - 32px));
+        width: 100%;
+        padding: 28px;
+        text-align: center;
+      }
+      dialog::backdrop {
+        background: #07150dbb;
+      }
+      .result-value {
+        font-size: 2rem;
+        font-weight: 850;
+        color: var(--accent);
+        overflow-wrap: anywhere;
+        margin: 12px 0 20px;
+      }
+      dialog h2 {
+        margin: 0;
+      }
+      dialog p {
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 700px) {
+        .shell {
+          padding: 16px 12px 36px;
+        }
+        header {
+          margin-bottom: 22px;
+        }
+        .game {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .card {
+          min-height: 90px;
+        }
+        .board-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .prize-row {
+          grid-template-columns: 68px 92px minmax(0, 1fr);
+          gap: 6px;
+        }
+        .prize-label {
+          font-size: 0.78rem;
+        }
+        input,
+        select {
+          padding: 8px 6px;
+        }
+        .mode {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .mode select {
+          max-width: none;
+        }
+      }
+      @media (max-width: 360px) {
+        .tools button {
+          padding: 8px;
+        }
+        .brand {
+          font-size: 1rem;
+        }
+        .grid {
+          gap: 7px;
+        }
+        .card {
+          padding: 7px;
+          min-height: 82px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">九箱抉择<small>Nine Case Challenge</small></div>
+        <div class="tools">
+          <button id="language" type="button" aria-label="Switch language">
+            EN</button
+          ><button id="theme" type="button"></button>
+        </div>
+      </header>
+      <main id="app"></main>
+    </div>
+    <dialog id="result">
+      <h2 id="result-title"></h2>
+      <p id="result-description"></p>
+      <div id="result-value" class="result-value"></div>
+      <button id="result-close" class="primary" type="button"></button>
+    </dialog>
+    <script>
+      "use strict";
+      const words = {
+        zh: {
+          title: "选一张，看看运气",
+          intro: "设置奖池，选一张属于你的卡片，然后决定是否接受报价。",
+          setup: "设置奖池",
+          setupHelp: "每项可以是现金或物品。第 9 项是大奖。",
+          prize: "奖项",
+          grand: "大奖",
+          cash: "现金",
+          item: "物品",
+          amount: "现金金额",
+          itemName: "物品名称",
+          mode: "报价方式",
+          auto: "自动报价",
+          manual: "手动报价",
+          itemManual: "奖池含物品，使用手动报价。",
+          start: "洗牌并开始",
+          invalid: "请为每项填写有效的非负整数金额或物品名称。",
+          sumError: "自动报价时，现金总额须在安全整数范围内。",
+          choose: "选择你的卡片",
+          chooseHelp: "选中的卡片会封存到游戏结束。",
+          open: "打开其他卡片",
+          openHelp: "每打开一张，就会获得一次报价。",
+          waiting: "请先决定是否接受报价",
+          ended: "游戏结束",
+          mine: "我的卡",
+          opened: "已开出",
+          pool: "奖池",
+          poolHelp: "划线表示已经开出的奖项。",
+          remaining: "奖池中",
+          bank: "银行报价",
+          offerWait: "打开一张卡片后，银行会给出报价。",
+          enterOffer: "请银行家输入现金报价。",
+          offerPlaceholder: "输入报价金额",
+          confirm: "确认报价",
+          offerInvalid: "请输入有效的非负整数报价。",
+          deal: "成交 Deal",
+          noDeal: "继续 No Deal",
+          reset: "重置游戏",
+          dealResult: "成交！",
+          dealDescription: "你接受了银行报价，获得",
+          caseResult: "揭晓！",
+          caseDescription: "你的卡片里是",
+          close: "查看牌面",
+          day: "☀ 白天",
+          night: "☾ 黑夜",
+          case: "卡片",
+          cashSuffix: "",
+          resultLabel: "结果",
+        },
+        en: {
+          title: "Pick a case. Take a chance.",
+          intro:
+            "Set the prizes, choose your case, and decide whether to take each offer.",
+          setup: "Set the prizes",
+          setupHelp:
+            "Each prize can be cash or an item. Prize 9 is the grand prize.",
+          prize: "Prize",
+          grand: "Grand",
+          cash: "Cash",
+          item: "Item",
+          amount: "Cash amount",
+          itemName: "Item name",
+          mode: "Offer mode",
+          auto: "Automatic",
+          manual: "Manual",
+          itemManual: "Items are in the pool, so offers are manual.",
+          start: "Shuffle & start",
+          invalid:
+            "Enter a valid non-negative whole cash amount or a non-empty item name for every prize.",
+          sumError:
+            "For automatic offers, the cash total must be a safe integer.",
+          choose: "Choose your case",
+          chooseHelp: "Your case stays sealed until the game ends.",
+          open: "Open another case",
+          openHelp: "The bank makes an offer after each case.",
+          waiting: "Decide whether to accept the offer",
+          ended: "Game over",
+          mine: "Your case",
+          opened: "Opened",
+          pool: "Prize pool",
+          poolHelp: "Crossed-out prizes have been opened.",
+          remaining: "In play",
+          bank: "Bank offer",
+          offerWait: "Open a case to receive an offer.",
+          enterOffer: "The banker enters a cash offer.",
+          offerPlaceholder: "Enter an offer",
+          confirm: "Confirm offer",
+          offerInvalid: "Enter a valid non-negative whole-number offer.",
+          deal: "Deal",
+          noDeal: "No Deal",
+          reset: "Reset game",
+          dealResult: "Deal!",
+          dealDescription: "You accepted the bank offer and won",
+          caseResult: "Reveal!",
+          caseDescription: "Your case contains",
+          close: "View cases",
+          day: "☀ Light",
+          night: "☾ Dark",
+          case: "Case",
+          cashSuffix: "",
+          resultLabel: "Result",
+        },
+      };
+      const initial = [1, 10, 50, 100, 500, 1000, 3000, 5000, 10000];
+      let lang = "zh",
+        dark = false,
+        prizes = initial.map((value, id) => ({
+          id,
+          type: "cash",
+          value: String(value),
+        })),
+        mode = "auto",
+        phase = "setup",
+        cards = [],
+        mine = null,
+        opened = [],
+        offer = null,
+        lastOffer = null,
+        offerDraft = "",
+        error = "",
+        result = null;
+      const app = document.querySelector("#app"),
+        dialog = document.querySelector("#result");
+      const t = (key) => words[lang][key];
+      const escapeHtml = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const money = (value) => "￥" + Number(value).toLocaleString("en-US");
+      const prizeText = (prize) =>
+        prize.type === "cash" ? money(prize.value) : prize.value;
+      function validInteger(value) {
+        return /^\d+$/.test(value) && Number.isSafeInteger(Number(value));
+      }
+      function captureSetup() {
+        document.querySelectorAll(".prize-row").forEach((row, i) => {
+          prizes[i].type = row.querySelector("select").value;
+          prizes[i].value = row.querySelector("input").value;
+        });
+        const selected = document.querySelector("#mode");
+        if (selected && !selected.disabled) mode = selected.value;
+      }
+      function renderHeader() {
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.querySelector("#language").textContent =
+          lang === "zh" ? "EN" : "中文";
+        document
+          .querySelector("#language")
+          .setAttribute(
+            "aria-label",
+            lang === "zh" ? "Switch to English" : "切换为中文",
+          );
+        document.querySelector("#theme").textContent = dark
+          ? t("day")
+          : t("night");
+        document.body.classList.toggle("dark", dark);
+      }
+      function renderSetup() {
+        const hasItem = prizes.some((p) => p.type === "item");
+        app.innerHTML = `<div class="intro"><h1>${t("title")}</h1><p>${t("intro")}</p></div><section class="panel setup"><h2>${t("setup")}</h2><p class="subtle">${t("setupHelp")}</p><div class="rows">${prizes.map((p, i) => `<div class="prize-row"><label class="prize-label ${i === 8 ? "grand" : ""}" for="value-${i}">${i === 8 ? t("grand") : t("prize") + " " + (i + 1)}</label><select aria-label="${t("prize")} ${i + 1}" data-type="${i}"><option value="cash" ${p.type === "cash" ? "selected" : ""}>${t("cash")}</option><option value="item" ${p.type === "item" ? "selected" : ""}>${t("item")}</option></select><input id="value-${i}" type="text" ${p.type === "cash" ? 'inputmode="numeric"' : ""} value="${escapeHtml(p.value)}" placeholder="${p.type === "cash" ? t("amount") : t("itemName")}" aria-label="${i === 8 ? t("grand") : t("prize") + " " + (i + 1)}"></div>`).join("")}</div><div class="mode"><label for="mode">${t("mode")}</label><select id="mode" ${hasItem ? "disabled" : ""}><option value="auto" ${!hasItem && mode === "auto" ? "selected" : ""}>${t("auto")}</option><option value="manual" ${hasItem || mode === "manual" ? "selected" : ""}>${t("manual")}</option></select></div>${hasItem ? `<p class="subtle">${t("itemManual")}</p>` : ""}<p class="message" role="alert">${error ? t(error) : ""}</p><button class="primary start" id="start">${t("start")}</button></section>`;
+        document.querySelectorAll("[data-type]").forEach((select) =>
+          select.addEventListener("change", () => {
+            captureSetup();
+            prizes[Number(select.dataset.type)].value = "";
+            error = "";
+            renderSetup();
+          }),
+        );
+        document
+          .querySelector("#mode")
+          .addEventListener("change", (e) => (mode = e.target.value));
+        document.querySelector("#start").addEventListener("click", startGame);
+      }
+      function startGame() {
+        captureSetup();
+        if (
+          prizes.some((p) =>
+            p.type === "cash" ? !validInteger(p.value) : !p.value.trim(),
+          )
+        ) {
+          error = "invalid";
+          renderSetup();
+          return;
+        }
+        prizes.forEach(
+          (p) =>
+            (p.value = p.type === "cash" ? Number(p.value) : p.value.trim()),
+        );
+        const automatic =
+          mode === "auto" && prizes.every((p) => p.type === "cash");
+        if (
+          automatic &&
+          !Number.isSafeInteger(prizes.reduce((sum, p) => sum + p.value, 0))
+        ) {
+          error = "sumError";
+          renderSetup();
+          return;
+        }
+        error = "";
+        cards = prizes.map((p) => ({ ...p }));
+        // Fisher–Yates assigns each prize to one randomly ordered card.
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        mine = null;
+        opened = [];
+        offer = null;
+        lastOffer = null;
+        offerDraft = "";
+        result = null;
+        phase = "choose";
+        render();
+      }
+      function renderGame() {
+        const status =
+          phase === "choose"
+            ? t("choose")
+            : phase === "opening"
+              ? t("open")
+              : phase === "finished"
+                ? t("ended")
+                : t("waiting");
+        const help =
+          phase === "choose"
+            ? t("chooseHelp")
+            : phase === "opening"
+              ? t("openHelp")
+              : "";
+        app.innerHTML = `<div class="game"><section class="panel game-main"><div class="section-head"><div><h2>${status}</h2><p class="subtle">${help}</p></div><span class="subtle">${Math.min(opened.length, 8)}/8</span></div><div class="grid">${cards
+          .map((card, i) => {
+            const isOpen = opened.includes(i),
+              isMine = mine === i;
+            const disabled =
+              phase === "finished" ||
+              (phase !== "choose" && (phase !== "opening" || isMine || isOpen));
+            return `<button class="card ${isOpen ? "open" : ""} ${isMine ? "mine" : ""}" data-card="${i}" ${disabled ? "disabled" : ""} aria-label="${t("case")} ${i + 1}${isMine ? " · " + t("mine") : ""}${isOpen ? " · " + escapeHtml(prizeText(card)) : ""}"><span class="card-number">${isOpen ? escapeHtml(prizeText(card)) : String(i + 1).padStart(2, "0")}</span><small>${isMine ? t("mine") : isOpen ? t("opened") : t("case") + " " + (i + 1)}</small></button>`;
+          })
+          .join(
+            "",
+          )}</div><div class="offer" aria-live="polite"><h3>${t("bank")}</h3>${phase === "manual" ? `<p>${t("enterOffer")}</p><div class="offer-entry"><input id="offer-input" type="text" inputmode="numeric" value="${escapeHtml(offerDraft)}" placeholder="${t("offerPlaceholder")}" aria-label="${t("offerPlaceholder")}"><button id="confirm-offer">${t("confirm")}</button></div><p class="message" role="alert">${error ? t(error) : ""}</p>` : phase === "decision" ? `<div class="offer-value">${money(offer)}</div><div class="actions"><button class="primary" id="deal">${t("deal")}</button><button id="no-deal">${t("noDeal")}</button></div>` : `<p>${t("offerWait")}</p>`}</div></section><aside class="panel"><h2>${t("pool")}</h2><p class="subtle">${t("poolHelp")}</p><ul class="board-list">${prizes
+          .map((p) => {
+            const isOut = opened.some((i) => cards[i].id === p.id);
+            return `<li class="${isOut ? "out" : ""}"><span>${escapeHtml(prizeText(p))}</span><span class="tag">${isOut ? t("opened") : t("remaining")}</span></li>`;
+          })
+          .join(
+            "",
+          )}</ul><button class="reset" id="reset">${t("reset")}</button></aside></div>`;
+        document
+          .querySelectorAll("[data-card]")
+          .forEach((button) =>
+            button.addEventListener("click", () =>
+              selectCard(Number(button.dataset.card)),
+            ),
+          );
+        document.querySelector("#reset").addEventListener("click", resetGame);
+        const confirm = document.querySelector("#confirm-offer");
+        if (confirm) {
+          const input = document.querySelector("#offer-input");
+          input.addEventListener("input", () => (offerDraft = input.value));
+          confirm.addEventListener("click", () => {
+            offerDraft = input.value;
+            if (!validInteger(offerDraft)) {
+              error = "offerInvalid";
+              renderGame();
+              return;
+            }
+            offer = Number(offerDraft);
+            lastOffer = offer;
+            error = "";
+            phase = "decision";
+            renderGame();
+          });
+        }
+        document
+          .querySelector("#deal")
+          ?.addEventListener("click", () => finish("deal", offer));
+        document.querySelector("#no-deal")?.addEventListener("click", () => {
+          phase = "opening";
+          offer = null;
+          renderGame();
+        });
+      }
+      function selectCard(index) {
+        if (phase === "choose") {
+          mine = index;
+          phase = "opening";
+          renderGame();
+          return;
+        }
+        if (phase !== "opening" || index === mine || opened.includes(index))
+          return;
+        opened.push(index);
+        if (opened.length === 8) {
+          opened.push(mine);
+          finish("case", cards[mine]);
+          return;
+        }
+        // The bank values all unopened cases, including the player's own case.
+        if (mode === "auto" && prizes.every((p) => p.type === "cash")) {
+          const remaining = cards.filter((_, i) => !opened.includes(i));
+          const sum = remaining.reduce(
+            (total, p) => total + BigInt(p.value),
+            0n,
+          );
+          offer = Number((sum / (BigInt(remaining.length) * 10n)) * 10n);
+          phase = "decision";
+        } else {
+          offerDraft = lastOffer === null ? "" : String(lastOffer);
+          phase = "manual";
+        }
+        renderGame();
+      }
+      function finish(type, value) {
+        phase = "finished";
+        result = { type, value };
+        render();
+        showResult();
+      }
+      function showResult() {
+        if (!result) return;
+        document.querySelector("#result-title").textContent =
+          result.type === "deal" ? t("dealResult") : t("caseResult");
+        document.querySelector("#result-description").textContent =
+          result.type === "deal" ? t("dealDescription") : t("caseDescription");
+        document.querySelector("#result-value").textContent =
+          result.type === "deal"
+            ? money(result.value)
+            : prizeText(result.value);
+        document.querySelector("#result-close").textContent = t("close");
+        if (!dialog.open) dialog.showModal();
+      }
+      function resetGame() {
+        if (dialog.open) dialog.close();
+        phase = "setup";
+        cards = [];
+        mine = null;
+        opened = [];
+        offer = null;
+        lastOffer = null;
+        offerDraft = "";
+        error = "";
+        result = null;
+        render();
+      }
+      function render() {
+        renderHeader();
+        if (phase === "setup") renderSetup();
+        else renderGame();
+        if (dialog.open) showResult();
+      }
+      document.querySelector("#language").addEventListener("click", () => {
+        if (phase === "setup") captureSetup();
+        if (phase === "manual")
+          offerDraft = document.querySelector("#offer-input").value;
+        lang = lang === "zh" ? "en" : "zh";
+        render();
+      });
+      document.querySelector("#theme").addEventListener("click", () => {
+        dark = !dark;
+        renderHeader();
+      });
+      document
+        .querySelector("#result-close")
+        .addEventListener("click", () => dialog.close());
+      render();
+    </script>
+  </body>
+</html>

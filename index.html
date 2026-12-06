@@ -7,29 +7,35 @@
     <style>
       :root {
         color-scheme: light;
-        --bg: #f5f3ee;
-        --surface: #fff;
-        --ink: #242820;
-        --muted: #687064;
-        --line: #dfe3d9;
-        --accent: #28634f;
-        --accent2: #d7eadb;
-        --gold: #f0c76b;
-        --shadow: 0 12px 36px #20382a12;
+        --bg: #fff7ef;
+        --surface: #fffdf9;
+        --ink: #302018;
+        --muted: #765b4c;
+        --line: #ead5c6;
+        --accent: #99421b;
+        --accent2: #ffdfc2;
+        --button-bg: #f5b780;
+        --button-ink: #45200f;
+        --error: #a32d24;
+        --gold: #c76b2a;
+        --shadow: 0 12px 36px #63381812;
       }
       * {
         box-sizing: border-box;
       }
       body.dark {
         color-scheme: dark;
-        --bg: #111a17;
-        --surface: #1b2822;
-        --ink: #eff5ec;
-        --muted: #a9bbae;
-        --line: #35483b;
-        --accent: #9bdbb5;
-        --accent2: #294b37;
-        --gold: #d2ac5a;
+        --bg: #201612;
+        --surface: #30211a;
+        --ink: #fff0e3;
+        --muted: #d7b8a3;
+        --line: #604638;
+        --accent: #ffc193;
+        --accent2: #59372b;
+        --button-bg: #ffc193;
+        --button-ink: #45200f;
+        --error: #ffb4a6;
+        --gold: #ffc193;
         --shadow: 0 12px 36px #0003;
       }
       body {
@@ -83,12 +89,9 @@
         width: 100%;
       }
       .primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-      body.dark .primary {
-        color: #13251b;
+        background: var(--button-bg);
+        border-color: var(--button-bg);
+        color: var(--button-ink);
       }
       .shell {
         max-width: 1120px;
@@ -171,7 +174,7 @@
         max-width: 220px;
       }
       .message {
-        color: #b43c32;
+        color: var(--error);
         min-height: 1.5em;
         margin: 8px 0;
       }
@@ -313,7 +316,7 @@
         text-align: center;
       }
       dialog::backdrop {
-        background: #07150dbb;
+        background: #1f100abb;
       }
       .result-value {
         font-size: 2rem;

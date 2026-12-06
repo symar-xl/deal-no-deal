@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>九箱抉择 · Nine Case Challenge</title>
+    <title>Deal or No Deal</title>
     <style>
       :root {
         color-scheme: light;
@@ -106,13 +106,6 @@
         font-size: 1.15rem;
         font-weight: 850;
         letter-spacing: -0.03em;
-      }
-      .brand small {
-        display: block;
-        font-size: 0.72rem;
-        color: var(--muted);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
       }
       .tools {
         display: flex;
@@ -396,7 +389,7 @@
   <body>
     <div class="shell">
       <header>
-        <div class="brand">九箱抉择<small>Nine Case Challenge</small></div>
+        <div class="brand">Deal or No Deal</div>
         <div class="tools">
           <button id="language" type="button" aria-label="Switch language">
             EN</button
@@ -550,7 +543,8 @@
               "'": "&#39;",
             })[c],
         );
-      const money = (value) => "￥" + Number(value).toLocaleString("en-US");
+      const money = (value) =>
+        (lang === "zh" ? "￥" : "$") + Number(value).toLocaleString("en-US");
       const prizeText = (prize) =>
         prize.type === "cash" ? money(prize.value) : prize.value;
       function validInteger(value) {
